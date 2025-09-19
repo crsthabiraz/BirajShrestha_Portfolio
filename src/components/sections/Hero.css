@@ -1,0 +1,307 @@
+.hero-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 24px;
+  position: relative;
+  background: #000;
+  overflow: hidden;
+}
+
+.hero-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, #ff0080 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, #00ff80 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, #0080ff 0%, transparent 50%);
+  opacity: 0.1;
+  animation: pulseGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+  0% { opacity: 0.1; transform: scale(1); }
+  100% { opacity: 0.3; transform: scale(1.05); }
+}
+
+.hero-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  width: 100%;
+  z-index: 2;
+  position: relative;
+}
+
+.hero-text {
+  flex: 1;
+  padding-right: 40px;
+}
+
+.hero-text h1 {
+  font-size: 4rem;
+  margin-bottom: 10px;
+  color: #fff;
+  text-shadow: 
+    0 0 10px #ff0080,
+    0 0 20px #ff0080,
+    0 0 30px #ff0080;
+  animation: neonFlicker 2s ease-in-out infinite alternate;
+}
+
+@keyframes neonFlicker {
+  0%, 100% { 
+    text-shadow: 
+      0 0 10px #ff0080,
+      0 0 20px #ff0080,
+      0 0 30px #ff0080;
+  }
+  50% { 
+    text-shadow: 
+      0 0 5px #ff0080,
+      0 0 10px #ff0080,
+      0 0 15px #ff0080;
+  }
+}
+
+.hero-text h2 {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  color: #00ff80;
+  text-shadow: 0 0 10px #00ff80;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 2px;
+}
+
+.hero-text p {
+  font-size: 1.3rem;
+  margin-bottom: 30px;
+  color: #ccc;
+  line-height: 1.6;
+  max-width: 600px;
+  border-left: 3px solid #0080ff;
+  padding-left: 20px;
+  font-family: 'Courier New', monospace;
+}
+
+.highlight {
+  background: linear-gradient(90deg, #ff0080 0%, #00ff80 50%, #0080ff 100%);
+  -webkit-background-clip: text;
+  
+  animation: colorShift 3s linear infinite;
+}
+
+@keyframes colorShift {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.profile-img {
+  width: 300px;
+  height: 300px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 2px solid #00ff80;
+  box-shadow: 
+    0 0 20px #00ff80,
+    inset 0 0 20px rgba(0, 255, 128, 0.1);
+  transition: all 0.3s ease;
+  animation: hologramFloat 3s ease-in-out infinite;
+}
+
+@keyframes hologramFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.profile-img:hover {
+  transform: scale(1.05) rotateY(10deg);
+  box-shadow: 
+    0 0 30px #ff0080,
+    inset 0 0 30px rgba(255, 0, 128, 0.2);
+  border-color: #ff0080;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  padding: 15px 30px;
+  border-radius: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: 'Courier New', monospace;
+}
+
+.btn-primary {
+  background: transparent;
+  color: #ff0080;
+  border: 2px solid #ff0080;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #ff0080, transparent);
+  transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  color: #fff;
+  background: #ff0080;
+  box-shadow: 0 0 20px #ff0080;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #00ff80;
+  border: 2px solid #00ff80;
+}
+
+.btn-secondary:hover {
+  background: #00ff80;
+  color: #000;
+  box-shadow: 0 0 20px #00ff80;
+}
+
+.social-icons {
+  display: flex;
+  gap: 25px;
+}
+
+.social-icons a {
+  color: #ccc;
+  font-size: 1.8rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.social-icons a:hover {
+  color: #0080ff;
+  text-shadow: 0 0 15px #0080ff;
+  transform: translateY(-5px) rotate(15deg);
+}
+
+.hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-img-placeholder {
+  width: 300px;
+  height: 300px;
+  border-radius: 20px;
+  background: linear-gradient(45deg, rgba(255, 0, 128, 0.1), rgba(0, 255, 128, 0.1));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #00ff80;
+  font-size: 1.2rem;
+  border: 2px dashed #00ff80;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-img-placeholder::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(0, 255, 128, 0.1), transparent);
+  animation: scanLine 2s linear infinite;
+}
+
+@keyframes scanLine {
+  0% { transform: translateX(-100%) translateY(-100%); }
+  100% { transform: translateX(100%) translateY(100%); }
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #0080ff;
+  font-size: 0.9rem;
+  font-family: 'Courier New', monospace;
+  text-shadow: 0 0 10px #0080ff;
+}
+
+.scroll-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 2px solid #0080ff;
+  border-bottom: 2px solid #0080ff;
+  transform: rotate(45deg);
+  margin-top: 10px;
+  animation: arrowBounce 1.5s ease-in-out infinite;
+}
+
+@keyframes arrowBounce {
+  0%, 100% { transform: rotate(45deg) translateY(0); }
+  50% { transform: rotate(45deg) translateY(10px); }
+}
+
+@media screen and (max-width: 960px) {
+  .hero-content {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .hero-text {
+    padding-right: 0;
+    margin-top: 40px;
+  }
+
+  .hero-text h1 {
+    font-size: 3rem;
+  }
+
+  .hero-text h2 {
+    font-size: 1.8rem;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .profile-img-placeholder {
+    width: 250px;
+    height: 250px;
+  }
+}

@@ -1,0 +1,254 @@
+.skills-container {
+  padding: 100px 24px;
+  background: 
+    linear-gradient(45deg, #ff0080 0%, #7928ca 25%, #ff0080 50%, #7928ca 75%, #ff0080 100%);
+  background-size: 400% 400%;
+  animation: retroGradient 8s ease infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes retroGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.skills-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 98px,
+      rgba(255, 255, 255, 0.05) 100px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 98px,
+      rgba(255, 255, 255, 0.05) 100px
+    );
+  animation: gridMove 10s linear infinite;
+}
+
+@keyframes gridMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(100px, 100px); }
+}
+
+.skills-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.section-title h2 {
+  font-size: 4rem;
+  color: #fff;
+  margin-bottom: 15px;
+  font-family: 'Courier New', monospace;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-shadow: 
+    0 0 10px #ff0080,
+    0 0 20px #ff0080,
+    0 0 30px #ff0080,
+    0 4px 0 #7928ca,
+    0 8px 0 #5a1f8a,
+    0 12px 0 #3d1560;
+  animation: retroPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes retroPulse {
+  0% { 
+    transform: perspective(400px) rotateX(0deg);
+    text-shadow: 
+      0 0 10px #ff0080,
+      0 0 20px #ff0080,
+      0 0 30px #ff0080,
+      0 4px 0 #7928ca,
+      0 8px 0 #5a1f8a,
+      0 12px 0 #3d1560;
+  }
+  100% { 
+    transform: perspective(400px) rotateX(5deg);
+    text-shadow: 
+      0 0 15px #ff0080,
+      0 0 25px #ff0080,
+      0 0 35px #ff0080,
+      0 6px 0 #7928ca,
+      0 10px 0 #5a1f8a,
+      0 14px 0 #3d1560;
+  }
+}
+
+.underline {
+  height: 6px;
+  width: 150px;
+  background: linear-gradient(90deg, #00ffff 0%, #ff0080 50%, #ffff00 100%);
+  margin: 0 auto;
+  border-radius: 3px;
+  box-shadow: 0 0 20px rgba(255, 0, 128, 0.6);
+  animation: neonUnderline 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes neonUnderline {
+  0% { 
+    box-shadow: 0 0 20px rgba(255, 0, 128, 0.6);
+    transform: scaleX(1);
+  }
+  100% { 
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+    transform: scaleX(1.1);
+  }
+}
+
+.skills-description {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 60px;
+  font-size: 1.3rem;
+  color: #fff;
+  line-height: 1.8;
+  font-family: 'Courier New', monospace;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 30px;
+  border: 2px solid #00ffff;
+  border-radius: 10px;
+  box-shadow: 
+    0 0 30px rgba(0, 255, 255, 0.3),
+    inset 0 0 30px rgba(0, 255, 255, 0.1);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 40px;
+  margin-bottom: 80px;
+  perspective: 1000px;
+}
+
+.skill-card {
+  background: linear-gradient(145deg, rgba(0, 0, 0, 0.8), rgba(121, 40, 202, 0.2));
+  border: 2px solid #ff0080;
+  border-radius: 15px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 8px 32px rgba(255, 0, 128, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.1);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+  transform: rotate(45deg);
+  transition: all 0.4s ease;
+  opacity: 0;
+}
+
+.skill-card:hover::before {
+  opacity: 1;
+  transform: rotate(45deg) translate(50%, 50%);
+}
+
+.skill-card:hover {
+  transform: rotateY(10deg) rotateX(5deg) translateY(-10px);
+  border-color: #00ffff;
+  box-shadow: 
+    0 15px 50px rgba(0, 255, 255, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+.skill-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  color: #00ffff;
+  text-shadow: 
+    0 0 10px #00ffff,
+    0 0 20px #00ffff;
+  transition: all 0.4s ease;
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.skill-card:hover .skill-icon {
+  color: #ffff00;
+  text-shadow: 
+    0 0 15px #ffff00,
+    0 0 25px #ffff00;
+  transform: scale(1.1);
+}
+
+.skill-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: 'Courier New', monospace;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.skills-extra {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid #ffff00;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 
+    0 0 40px rgba(255, 255, 0, 0.3),
+    inset 0 0 40px rgba(255, 255, 0, 0.1);
+}
+
+.skills-extra h3 {
+  font-size: 2.5rem;
+  color: #ffff00;
+  margin-bottom: 30px;
+  font-family: 'Courier New', monospace;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 
+    0 0 15px #ffff00,
+    0 4px 0 #cc9900,
+    0 8px 0 #996600;
+  animation: titleGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  0% { text-shadow: 0 0 15px #ffff00; }
+  100% { text-shadow: 
+    0 0 25px #ffff00,
+    0 4px 0 #cc9900,
+    0 8px 0 #996600; }
+}
